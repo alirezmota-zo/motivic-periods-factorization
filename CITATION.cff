@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you cite this unrefereed preprint, please use its author and title and specify the exact GitHub commit."
+title: "Prime elements, bounded factorization, and infinite elasticity in the ring of effective motivic periods"
+authors:
+  - family-names: Motavalli
+    given-names: Ali Reza
+    orcid: "https://orcid.org/0009-0002-7640-125X"
+repository-code: "https://github.com/alirezmota-zo/motivic-periods-factorization"
+url: "https://github.com/alirezmota-zo/motivic-periods-factorization"
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "Prime elements, bounded factorization, and infinite elasticity in the ring of effective motivic periods"
+  authors:
+    - family-names: Motavalli
+      given-names: Ali Reza
+      orcid: "https://orcid.org/0009-0002-7640-125X"
+  year: 2026
+  url: "https://github.com/alirezmota-zo/motivic-periods-factorization"
+  notes: "Unrefereed preprint, revised December 2026."

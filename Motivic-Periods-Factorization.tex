@@ -41,28 +41,30 @@
 %     earlier preprint [17]", since [17] is a different paper; for the
 %     same reason "drafts of this version" and "This edition was typeset"
 %     now say "this paper".
-\documentclass[11pt,letterpaper,twoside,leqno]{amsart}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern,amssymb,booktabs,microtype,xcolor}
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage{lmodern,amsmath,amsthm,amssymb,xcolor}
+\renewcommand{\encodingdefault}{TU}
+\DeclareMathSizes{10}{10}{8}{6}
 \usepackage[letterpaper,textwidth=6.25in,hcentering,top=77.40bp,textheight=636bp,headheight=12pt,headsep=16pt,footskip=13.15bp]{geometry}
-\usepackage[unicode,pdfencoding=auto,hyperfootnotes=false]{hyperref}
+\usepackage[hyperfootnotes=false]{hyperref}
 \definecolor{reference}{HTML}{056161}
 \hypersetup{pdftitle={Prime elements, bounded factorization, and infinite elasticity in the ring of effective motivic periods},pdfauthor={Ali Reza Motavalli},
   colorlinks=true,linkcolor=black,citecolor=black,urlcolor=reference}
+\renewcommand{\footnotesize}{\small}
 \setlength\parindent{12pt}
 \setlength\parskip{0pt}
 \setlength\emergencystretch{1.4em}
 \setlength\topskip{10pt}
 \raggedbottom
 \makeatletter
-\def\papertitle{Prime elements, bounded factorization, and infinite elasticity in the ring of effective motivic periods}
+\def\papertitle{Effective motivic periods}
 \def\ps@paper{%
- \def\@oddhead{\normalfont\fontsize{8}{10}\selectfont\hbox to\textwidth{\hfil\papertitle\hfil\llap{\thepage}}}%
- \def\@evenhead{\normalfont\fontsize{8}{10}\selectfont\hbox to\textwidth{\rlap{\thepage}\hfil\papertitle\hfil}}%
+ \def\@oddhead{\normalfont\fontsize{10}{12}\selectfont\hbox to\textwidth{\hfil\papertitle\hfil\llap{\thepage}}}%
+ \def\@evenhead{\normalfont\fontsize{10}{12}\selectfont\hbox to\textwidth{\rlap{\thepage}\hfil\papertitle\hfil}}%
  \let\@oddfoot\@empty\let\@evenfoot\@empty}
 \def\ps@opening{%
  \let\@oddhead\@empty\let\@evenhead\@empty
- \def\@oddfoot{\normalfont\fontsize{8}{10}\selectfont\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+ \def\@oddfoot{\normalfont\fontsize{10}{12}\selectfont\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
 \newcommand{\blfootnote}[1]{\begingroup\let\@makefnmark\relax\let\@thefnmark\relax\@footnotetext{#1}\endgroup}
 \makeatother
 \pagestyle{paper}
@@ -72,12 +74,12 @@
  \fontsize{12}{16.28}\selectfont
  \vspace*{-.21pt}{\bfseries Prime elements, bounded factorization, and infinite elasticity\\ in the ring of effective motivic periods\par}
  Ali Reza Motavalli\par
- \fontsize{10.95}{17}\selectfont December 17, 2026\quad\textperiodcentered\quad unconditional motivic preprint\par
+
  \endgroup
  \vspace{17.13pt}
- \begingroup\fontsize{9}{11}\selectfont
+ \begingroup\fontsize{10}{12}\selectfont
  \leftskip=36pt\rightskip=36pt
- \noindent\textsc{Abstract.}\enspace #1\par\endgroup
+ \noindent\textbf{Abstract.}\enspace #1\par\endgroup
  \vspace{14.70pt}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -97,9 +99,9 @@
 \newcommand{\Gm}{\mathbb G_m}
 \newcommand{\Qbar}{\overline{\Q}}
 \newcommand{\ii}{\mathrm i}
-\newcommand{\m}{\mathfrak m}
-\newcommand{\fp}{\mathfrak p}
-\newcommand{\fq}{\mathfrak q}
+\newcommand{\m}{\mathrm m}
+\newcommand{\fp}{\mathrm p}
+\newcommand{\fq}{\mathrm q}
 \newcommand{\mot}{\mathrm{mot}}
 \newcommand{\MTg}{\mathrm{MT}}
 \newcommand{\dR}{\mathrm{dR}}
@@ -158,8 +160,8 @@
 \newcounter{zref}
 \newenvironment{zrefs}{%
  \section*{References}
- \begingroup\fontsize{9}{11}\selectfont
- \setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+ \begingroup\fontsize{10}{12}\selectfont
+ \setlength{\parskip}{0pt}\setlength{\emergencystretch}{2em}
 }{\par\endgroup}
 \newcommand{\iv}[1]{\par\noindent\hangindent=2.1em\hangafter=1\refstepcounter{zref}\label{ref:#1}\makebox[2.1em][l]{[\thezref]}\ignorespaces}
 \newcommand{\zr}[1]{\ref{ref:#1}}
@@ -167,8 +169,8 @@
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
 \begin{document}
 
-\frontmatterZ{\looseness=-1 Let \(\Pm\) be the connected ring of effective Nori motivic periods over \(\Qbar\subset\C\), in which the motivic Tate period \(\tm\) (evaluating to \(2\pi\ii\)) is not inverted. We prove unconditionally that the motivic logarithms of the rational primes, the motivic odd zeta values \(\zm(2r+1)\) (\(r\ge1\)), and \(\zm(5,3)\) occur simultaneously as polynomial variables of \(\Pm\) over a \(\Qbar\)-subalgebra containing \(\tm\); in particular, each of them is a prime element of \(\Pm\). We determine which prime ideals of two larger algebras of iterated integrals extend to prime ideals of \(\Pm\): exactly those that do not contain \(\tm\), so that the exceptional locus is the Tate divisor. We further prove unconditionally that the unit group of \(\Pm\) is \(\Qbar^{\times}\), that \(\Pm\) is a bounded factorization domain (hence atomic), and that every nonzero period of a pure effective motive of weight \(1\) is irreducible; yet \(\Pm\) has infinite elasticity, realized already by two CM elliptic curves. Inside the effective subring \(\PMT\subset\Pm\) generated by mixed Tate motives and abelian varieties, we use Andr\'e's theorem on \(1\)-motives to classify all divisors of powers of \(\tm\) via complex multiplication types and obtain the exact length of every irreducible factorization of a nonzero element of either algebra of iterated integrals. All results concern motivic periods and say nothing about complex numbers without injectivity of the period map; under Grothendieck's period conjecture, they transfer directly to the Kontsevich--Zagier ring of effective complex periods.}
-\blfootnote{\emph{2020 Mathematics Subject Classification.} Primary 14C15, 13F15; Secondary 11J81, 14C30, 11M32, 13A05, 11G15, 14L15. \emph{Key words and phrases.} Effective motivic periods, Nori motives, prime elements, bounded factorization domains, elasticity, iterated integrals, multiple zeta values, Grothendieck's period conjecture, Mumford--Tate groups, complex multiplication.}
+\frontmatterZ{\looseness=-1 Let \(\Pm\) be the connected ring of effective Nori motivic periods over \(\Qbar\subset\C\), in which the motivic Tate period \(\tm\) (evaluating to \(2\pi\ii\)) is not inverted. We prove unconditionally that the motivic logarithms of the rational primes, the motivic odd zeta values \(\zm(2r+1)\) (\(r\ge1\)), and \(\zm(5,3)\) occur simultaneously as polynomial variables of \(\Pm\) over a \(\Qbar\)-subalgebra containing \(\tm\); in particular, each of them is a prime element of \(\Pm\). We determine which prime ideals of two larger algebras of iterated integrals extend to prime ideals of \(\Pm\): exactly those that do not contain \(\tm\), so that the exceptional locus is the Tate divisor. We further prove unconditionally that the unit group of \(\Pm\) is \(\Qbar^{\times}\), that \(\Pm\) is a bounded factorization domain (hence atomic), and that every nonzero period of a pure effective motive of weight \(1\) is irreducible; yet \(\Pm\) has infinite elasticity, realized already by two CM elliptic curves. Inside the effective subring \(\PMT\subset\Pm\) generated by mixed Tate motives and abelian varieties, we use Andr\'e's theorem on \(1\)-motives to classify all divisors of powers of \(\tm\) via complex multiplication types and obtain the exact length of every irreducible factorization of a nonzero element of either algebra of iterated integrals. The Picard groups of the connected effective ring and the mixed Tate and abelian subring are canonically their additive seminormalization quotients, hence uniquely divisible; they vanish exactly when the respective rings are seminormal. All results concern motivic periods and say nothing about complex numbers without injectivity of the period map; under Grothendieck's period conjecture, they transfer directly to the Kontsevich--Zagier ring of effective complex periods.}
+\blfootnote{Independent researcher. \emph{2020 Mathematics Subject Classification.} Primary 14C15, 13F15; Secondary 11J81, 14C30, 11M32, 13A05, 11G15, 14L15. \emph{Key words and phrases.} Effective motivic periods, Nori motives, prime elements, bounded factorization domains, elasticity, iterated integrals, multiple zeta values, Grothendieck's period conjecture, Mumford--Tate groups, complex multiplication.}
 
 \section{Introduction}
 Algebraic independence is a statement about fields. Primality is a statement about rings, and it can be lost when a ring is enlarged: a polynomial variable need not stay prime. For example, the inclusion \(k[T]\hookrightarrow k[u,v]\) given by \(T=uv\) is injective, and the image of \(T\) is reducible. An analogous issue arises for periods. Algebraic independence of a family of zeta values does not decide whether a particular member divides a product of two unrelated periods without dividing either factor. The answer depends on the ring in which divisibility is tested.
@@ -296,7 +298,7 @@ For \(s=0\), \(n_a+n_b=0\) with \(n_a,n_b\ge0\) gives \(n_a=0\) and \(w=0\); by 
 By the Nullstellensatz, the polynomial equations over \(k\) prescribing \(L(1)=1\), entry \(z\) on the Tate line, \(\det L(z)=z^{e}\), and membership of \(L(z)\) in \(H\) (substituting \(z^{-e}\) for \((\det L)^{-1}\)) admit a \(k\)-rational polynomial matrix solution \(L(z)\). For every \(z_0\in k^{\times}\), \(\bB_VL(z_0)\) lies in \(\Tmo_V\), so every relation \(r(\bB_V)=0\) over \(k\) satisfies \(r(\bB_VL(z))=0\) identically in \(z\). Right multiplication \(\bB_V\mapsto\bB_VL(z)\) therefore defines \(\Theta\colon S\to S[z]\) with the required properties.\end{proof}
 
 \subsection{Proof of \texorpdfstring{Theorem~\ref{thm:bfd}}{Theorem 1.2}(1)}\label{ss:bfd}
-By Proposition~\ref{prop:units}(1), \((\Pm)^{\times}=k^{\times}\). Fix \(a\in\Pm\setminus\{0\}\) and write \(a=F(\bB_V)\) for a polynomial \(F\) over \(k\) of total degree \(e\) and \(V\in\MMeff(k)\) of largest weight \(d\) (adjoining \(\Q(0)\) if needed). Let \(a=a_1\cdots a_r\) be a factorization into nonunits; none lies in \(k\). Enlarge \(V\) to \(V'\in\MMeff(k)\) so that \(a_j=F_j(\bB_{V'})\) for all \(j\). Set \(B=B_{V'}\) and \(C(z)=h_{V'}(z,z)\in G_{\MTg,V'}(\C)\subset\Go{V'}(\C)\). Since \(V'\) is effective, \(p\ge0\) and Hodge symmetry gives \(q\ge0\), so all weights \(p+q\) are nonnegative. Thus \(C(z)\) is polynomial in \(z\) with \(C(1)=1\), and \(C(0)\) projects onto \(W_0(V')\). By Lemma~\ref{lem:W0}, \(gC(0)=C(0)\) for all \(g\in\Go{V'}\).
+By Proposition~\ref{prop:units}(1), \((\Pm)^{\times}=k^{\times}\). Fix \(a\in\Pm\setminus\{0\}\) and write \(a=F(\bB_V)\) for a polynomial \(F\) over \(k\) of total degree \(e\) and \(V\in\MMeff(k)\) of largest weight \(d\) (adjoining \(\Q(0)\) if needed). Let \(a=a_1\cdots a_r\) be a factorization into nonunits; none lies in \(k\). Enlarge \(V\) to \(V'\in\MMeff(k)\) so that \(a_j=F_j(\bB_{V'})\) for all \(j\). Set \(B=B_{V'}\) and \(C(z)=h_{V'}(z,z)\in G_{\MTg,V'}(\C)\subset\Go{V'}(\C)\). By geometric effectivity both Hodge indices \(p,q\) are nonnegative, hence so are all weights \(p+q\). Thus \(C(z)\) is polynomial in \(z\) with \(C(1)=1\), and \(C(0)\) projects onto \(W_0(V')\). By Lemma~\ref{lem:W0}, \(gC(0)=C(0)\) for all \(g\in\Go{V'}\).
 
 Put \(b_0=C(0)B\). Since \(\Tmo_{V'}\) is irreducible (Lemma~\ref{lem:torsors}(1)), its \(k\)-points are dense, and each \(F_j\) is non-constant on \(\Tmo_{V'}\), there exists \(b_1=gB\in\Tmo_{V'}(k)\) (\(g\in\Go{V'}(\C)\)) with \(F_j(b_1)\ne F_j(b_0)\) for all \(j\). Along the curve \(z\mapsto gC(z)B\), each polynomial \(F_j(gC(z)B)\) has degree at least \(1\) in \(z\) and is nonzero, so degrees add and
 \[
@@ -407,11 +409,11 @@ and \([x^{p}yx^{q}]\Phi^{-1}=-a_{pq}\). For \(h_a=[x^{4}yx^{2}]H_a\), only the t
 Using \(\zm(4)=\tm^{4}/1440\) and \(\zm(6)=-\tm^{6}/60480\) [\zr{DG}, \zr{BrownMTM}], the nonzero projections of \(\tm^{|v|}F_v\) onto the rational column span of \(\bB_*^{\top}\) (with columns \(b_0,b_1,b_2\)) are:
 \begin{center}
 \begin{tabular}{@{}lccccc@{}}
-\toprule
+\hline
 \(v\) & \(\emptyset\) & \(xy\) & \(x^{2}y\) & \(x^{3}y\) & \(x^{4}yx^{2}y\)\\
-\midrule
+\hline
 Projection of \(\tm^{|v|}F_v\) & \(b_0\) & \(b_2/20160\) & \(-b_1\) & \(-b_2/2400\) & \(-b_2/5\)\\
-\bottomrule
+\hline
 \end{tabular}
 \end{center}
 Duality therefore yields \(\bB_*\) (cf.\ \zc[(6.2)]{BrownDec}).
@@ -472,7 +474,7 @@ Conversely, every type defines a CM type \(\Phi\) on a finite CM Galois field \(
 
 Weights add, weight \(0\) gives \(k^{\times}\), and the layer decomposition shows the atoms among divisors of \(\tm^{s}\) are the weight-one types. None is prime: choosing a quadratic imaginary field \(E'\subset k\) not in the CM field of a type \(n\) gives a type \(n'\) distinct from \(n\) and \(1-n\), so \(\om(n)\om(1-n)\sim\tm\sim\om(n')\om(1-n')\) while \(\om(n)\) divides neither \(\om(n')\) nor \(\om(1-n')\). Finally, for \(f=u\tm^{s}f_1\cdots f_r\in\cR\), cancelling the \(r\) primes \(f_j\) leaves an associate of \(\tm^{s}\) of weight \(2s\), whose irreducible factors are \(2s\) weight-one CM types, giving length \(r+2s\).\end{proof}
 
-\section{Infinite elasticity of \texorpdfstring{\(\Pm\)}{the connected ring}}\label{sec:elastic}
+\section{Infinite elasticity of the connected ring}\label{sec:elastic}
 \begin{lemma}\label{lem:prime} Let \(G'\) be a connected linear algebraic group over an algebraically closed field \(k\) of characteristic \(0\), and let \(\chi\colon G'\to\Gm\) be a nontrivial character primitive in \(X^{*}(G')\) (not a proper power \(\psi^{d}\) with \(d\ge2\)). Then for any \(c_0\in k^{\times}\), \(1+c_0\chi\) is prime in \(k[G']\).\end{lemma}
 \begin{proof} Let \(K=\ker(\chi)\) with identity component \(K^{\circ}\). Since \(\chr(k)=0\), \(K\) is smooth, and \(G'/K^{\circ}\cong\Gm\) via a character \(\psi\) with \(\chi=\psi^{d}\) and \(|d|=[K:K^{\circ}]\). Primitivity forces \(|d|=1\), so \(K=K^{\circ}\) is smooth and connected, hence integral. Since \(\chi\colon G'\to\Gm\) is smooth, the fiber \(\chi^{-1}(-c_0^{-1})=\Spec(k[G']/(1+c_0\chi))\) is a translate of \(K\), hence integral, so \(1+c_0\chi\) is prime in \(k[G']\).\end{proof}
 
@@ -490,15 +492,17 @@ If \(A_N=XY\) in \(\Pm\), choose \(V'\in\MMeff(k)\) containing \(V\) with \(X,Y\
 
 By Rosenlicht's lemma, \(X\) is an eigenfunction of \(G'\) with balanced label \(n_X\) of weight \(w_X\ge0\). Because \(V'\) is effective, \(Y=X^{-1}\pi^{*}(A_N)\) is polynomial in \(z\) along every conjugate \(\tilde\gamma^{-1}\mu_{V'}(z)\). Since \((N,N,0,0)\) and \((0,N-1,1,N)\) differ at every \(\gamma\in\{1,\sigma_1,\sigma_2,c\}\), polynomiality forces \(0\le n_X(\gamma)\le\min(Nn_{u_1}(\gamma),(N-1)n_{v_2}(\gamma)+n_{v_1}(\gamma))\). At \(\gamma=1,c\) this gives \(n_X(1)=n_X(c)=0\), hence \(w_X=0\) and \(X\in k^{\times}\) by Lemma~\ref{lem:W0} and Proposition~\ref{prop:units}(1). Thus \(A_N\) is irreducible. The same argument for \(B_N\) (\(\chi_0'=u_2^{N-1}v_1u_1^{-N}\) has label \((-1,-N,N,1)\), and \(c\sigma_1=\sigma_2\) forces \(w_X=0\) at \(\sigma_1,\sigma_2\)) shows \(B_N\) is irreducible. Hence \(\ell(A_NB_N)=2\) and \(\rho(A_NB_N)\ge N/2\to\infty\).\end{proof}
 
+\input{PicardAddition}
+
 \section{Open questions}\label{sec:open}
 We conclude with two structural questions left open by our methods.
 \begin{enumerate}
 \item \emph{Primality of non-CM elliptic periods.} Let \(E/k\) be a non-CM elliptic curve with \(V=H^{1}(E)\) and \(\Go{V}=\GL_2\). A nonzero period \(\omega_1\) of \(E\) is irreducible in \(\Pm\) by Theorem~\ref{thm:bfd}(1). Is \(\omega_1\) prime in \(\Pm\)?
-\item \emph{Picard group.} What is the Picard group \(\Pic(\Pm)\)?
+\item \emph{Picard group.} Theorem~\ref{thm:picard} identifies \(\Pic(\Pm)\) with the additive seminormalization quotient. Is the effective ring seminormal, equivalently does its Picard group vanish (Proposition~\ref{prop:piczero})?
 \end{enumerate}
 
 \subsection{Contributions}
-Ali Reza Motavalli proposed the research programme. The arguments and text of this paper were produced with generative AI systems. Google's Gemini 4 Neon produced the motivic formulation and the manuscript. \S\S~\ref{sec:paths}--\ref{sec:tate} adapt the earlier preprint \zc{Mot}, whose arguments were developed with OpenAI's ChatGPT and whose exposition was revised with Anthropic's Claude. Claude also reviewed drafts of this paper: Proposition~\ref{prop:tate} and the proofs of Lemmas~\ref{lem:W0} and~\ref{lem:char} follow its suggestions, as does the polarization step in Proposition~\ref{prop:units}. This paper was typeset with Claude Fable 5.2 on 17 December 2026. No AI system is an author.
+Ali Reza Motavalli proposed the research programme and contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. The arguments and text of this paper were produced with generative AI systems. Google's Gemini 4 Neon produced the motivic formulation and the manuscript. \S\S~\ref{sec:paths}--\ref{sec:tate} adapt the earlier preprint \zc{Mot}, whose arguments were developed with OpenAI's ChatGPT and whose exposition was revised with Anthropic's Claude. Claude also reviewed drafts of this paper: Proposition~\ref{prop:tate} and the proofs of Lemmas~\ref{lem:W0} and~\ref{lem:char} follow its suggestions, as does the polarization step in Proposition~\ref{prop:units}. The original paper was typeset with Claude Fable 5.2 on 17 December 2026. OpenAI ChatGPT and Codex assisted with the additional Picard argument, finite algebra formalization, literature review and revised typesetting in December 2026. Google Gemini assisted with critique and refinement of the Picard addition. This preprint has not been peer reviewed. No AI system is an author.
 
 \begin{zrefs}
 \iv{AAZ} D. D. Anderson, D. F. Anderson and M. Zafrullah, \doi{10.1016/0022-4049(90)90074-R}{\emph{Factorization in integral domains}}, J. Pure Appl. Algebra 69 (1990), 1--19.
@@ -517,11 +521,14 @@ Ali Reza Motavalli proposed the research programme. The arguments and text of th
 \iv{IM} F. Ivorra and S. Morel, \doi{10.4171/JEMS/1402}{\emph{The four operations on perverse motives}}, J. Eur. Math. Soc. 26 (2024), 4191--4272.
 \iv{KZ} M. Kontsevich and D. Zagier, \doi{10.1007/978-3-642-56478-9_39}{\emph{Periods}}, in Mathematics Unlimited---2001 and Beyond, Springer, 2001, 771--808.
 \iv{Milne} J. S. Milne, \emph{Algebraic Groups. The Theory of Group Schemes of Finite Type over a Field}, Cambridge Studies in Advanced Mathematics 170, Cambridge University Press, 2017.
-\iv{Mot} A. R. Motavalli, \doi{10.5281/zenodo.25311899}{\emph{Prime elements and factorization in the ring of effective periods}}, preprint, version 3, Zenodo, 17 December 2026; source and Lean archive at \href{https://github.com/alirezmota-zo/effective-periods}{github.com/alirezmota-zo/effective-periods}.
+\iv{Mot} A. R. Motavalli, \emph{Prime elements and factorization in the ring of effective periods}, preprint, 17 December 2026; source and Lean archive at \href{https://github.com/alirezmota-zo/effective-periods}{github.com/alirezmota-zo/effective-periods}.
 \iv{Rosenlicht} M. Rosenlicht, \emph{Toroidal algebraic groups}, Proc. Amer. Math. Soc. 12 (1961), 984--988.
 \iv{Shimura} G. Shimura, \doi{10.24033/msmf.286}{\emph{The periods of abelian varieties with complex multiplication and the special values of certain zeta functions}}, M\'em. Soc. Math. France (N.S.) 2 (1980), 103--106.
 \iv{ST} G. Shimura and Y. Taniyama, \emph{Complex Multiplication of Abelian Varieties and its Applications to Number Theory}, Publ. Math. Soc. Japan 6, Mathematical Society of Japan, 1961.
 \iv{Voevodsky} V. Voevodsky, \href{https://arxiv.org/abs/math/0202012}{\emph{Cancellation theorem}}, Doc. Math. Extra Vol. Suslin (2010), 671--685.
 \iv{Zhang} J. Zhang, \href{https://hexagonmath.org/pdf/2612.01560v1}{\emph{A conditional proof of the transcendence of odd zeta values and rational approximations by polynomial division}}, preprint, 13 December 2026, Hexagon 2612.01560v1.
+\iv{RobertsSingh} L. G. Roberts and B. Singh, \href{https://www.numdam.org/item/CM_1993__85_3_249_0/}{\emph{Subintegrality, invertible modules and the Picard group}}, Compositio Math. 85 (1993), 249--279.
+\iv{Swan} R. G. Swan, \doi{10.1016/0021-8693(80)90318-X}{\emph{On seminormality}}, J. Algebra 67 (1980), 210--229.
+\iv{MilnorPatch} J. Milnor, \emph{Introduction to Algebraic K-Theory}, Ann. Math. Studies 72, Princeton Univ. Press, 1971.
 \end{zrefs}
 \end{document}
